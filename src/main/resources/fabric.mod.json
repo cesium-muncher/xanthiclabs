@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "xanthiclabs",
+  "version": "${version}",
+  "name": "xanthiclabs",
+  "description": "",
+  "authors": [],
+  "contact": {},
+  "license": "All-Rights-Reserved",
+  "environment": "server",
+  "entrypoints": {
+    "fabric-datagen": [
+      "ssd.curve.xanthiclabs.client.XanthiclabsDataGenerator"
+    ],
+    "main": [
+      "ssd.curve.xanthiclabs.Xanthiclabs"
+    ]
+  },
+  "mixins": [
+    "xanthiclabs.mixins.json",
+    {
+      "config": "xanthiclabs.client.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "fabric-api": "*",
+    "minecraft": "${minecraft_version}"
+  }
+}
