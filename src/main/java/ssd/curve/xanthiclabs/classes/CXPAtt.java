@@ -74,7 +74,7 @@ public class CXPAtt {
     public static final AttachmentType<Integer> cxp_cook = quickcxpreg("cook", "Cook", Items.COOKED_CHICKEN, 2);
 
     public static final AttachmentType<Integer> cxp_artist = quickcxpreg("artist", "Artist", Items.PAINTING, 3);
-    public static final AttachmentType<Integer> cxp_rouge = quickcxpreg("rouge", "Rouge", Items.BOW, 3);
+    public static final AttachmentType<Integer> cxp_rogue = quickcxpreg("rogue", "Rogue", Items.BOW, 3);
     public static final AttachmentType<Integer> cxp_scholar = quickcxpreg("scholar", "Scholar", Items.ENCHANTED_BOOK, 3);
     public static final AttachmentType<Integer> cxp_larper = quickcxpreg("larper", "Larper", Items.BLUE_BANNER, 3);
     public static final AttachmentType<Integer> cxp_cultist = quickcxpreg("cultist", "???", Items.OMINOUS_BOTTLE, 3);
@@ -247,7 +247,7 @@ public class CXPAtt {
                 case 2:
                     return cxp_artist;
                 case 3:
-                    return cxp_rouge;
+                    return cxp_rogue;
                 case 4:
                     return cxp_scholar;
                 case 5:
@@ -355,7 +355,7 @@ public class CXPAtt {
             case(2):
                 return new AttachmentType[]{cxp_cook, cxp_doctor, cxp_chemist, cxp_tinkerer, cxp_engineer};
             case(3):
-                return new AttachmentType[]{cxp_larper, cxp_artist, cxp_rouge, cxp_scholar, cxp_cultist};
+                return new AttachmentType[]{cxp_larper, cxp_artist, cxp_rogue, cxp_scholar, cxp_cultist};
         }
         return new AttachmentType[]{cxp_farmer, cxp_miner, cxp_builder, cxp_blacksmith, cxp_warrior};
     }
