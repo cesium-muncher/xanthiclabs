@@ -1,1 +1,1 @@
-{"textures":{"layer0":"xanthiclabs:item/raw_silver"},"parent":"minecraft:item/generated"}
+{"parent":"minecraft:item/generated","textures":{"layer0":"xanthiclabs:item/raw_silver"}}

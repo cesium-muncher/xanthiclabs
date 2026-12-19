@@ -1,1 +1,1 @@
-{"textures":{"all":"xanthiclabs:block/lead_ore"},"parent":"minecraft:block/cube_all"}
+{"parent":"minecraft:block/cube_all","textures":{"all":"xanthiclabs:block/lead_ore"}}

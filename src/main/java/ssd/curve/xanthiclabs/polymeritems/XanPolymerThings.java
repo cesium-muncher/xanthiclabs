@@ -63,7 +63,7 @@ public class XanPolymerThings {
         material.ORE = registerBlock(name + "_ore", Blocks.IRON_ORE.getSettings());
 
         Miner.levelreqforores.put(material, orelevel);
-
+        material.TOOL_TIER = tooltier;
         return material;
     }
     public static MaterialDataMap registerNatural(String name) {
@@ -105,6 +105,11 @@ public class XanPolymerThings {
 
 
 
+    public static final Item COPPER_PLATE = registerItem("copper_plate", new Item.Settings());
+    public static final Item IRON_PLATE = registerItem("iron_plate", new Item.Settings());
+    public static final Item STEEL_PLATE = registerItem("steel_plate", new Item.Settings());
+    public static final Item STAINLESS_PLATE = registerItem("stainless_steel_plate", new Item.Settings());
+    public static final Item ELDPEWTER_PLATE = registerItem("eldritch_pewter_plate", new Item.Settings());
 
 
     public static void register() {
