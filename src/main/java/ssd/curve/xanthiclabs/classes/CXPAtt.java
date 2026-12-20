@@ -19,6 +19,7 @@ import ssd.curve.xanthiclabs.Xanthiclabs;
 
 import java.util.HashMap;
 import java.util.List;
+import java.util.concurrent.atomic.AtomicReference;
 
 public class CXPAtt {
 
@@ -391,6 +392,17 @@ public class CXPAtt {
     }
 
 
+    public static AttachmentType getCxpFromName(String inpname) {
+        AtomicReference<AttachmentType> ret = new AtomicReference<>(); // ?? ok intellij
+        names.forEach((cxp, name) -> {
+            if (name.toLowerCase().equals(inpname.toLowerCase())) {
+                ret.set(cxp);
+            }
+        });
+
+
+        return ret.get();
+    }
 
 
 }

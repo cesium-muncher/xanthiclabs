@@ -1,12 +1,18 @@
 package ssd.curve.xanthiclabs;
 
+import com.mojang.brigadier.arguments.IntegerArgumentType;
+import com.mojang.brigadier.arguments.StringArgumentType;
+import com.sun.jdi.connect.Connector;
 import eu.pb4.polymer.resourcepack.api.PolymerResourcePackUtils;
 import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
 import net.minecraft.server.command.CommandManager;
+import net.minecraft.text.Text;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import ssd.curve.xanthiclabs.classes.Blacksmith;
 import ssd.curve.xanthiclabs.classes.CXPAtt;
 import ssd.curve.xanthiclabs.classes.Miner;
 import ssd.curve.xanthiclabs.polymeritems.XanPolymerThings;
@@ -18,12 +24,13 @@ public class Xanthiclabs implements ModInitializer {
     @Override
     public void onInitialize() {
         XanPolymerThings.register();
+        Blacksmith.registerRecipeLocks();
         PolymerResourcePackUtils.addModAssets(MOD_ID);
 
         CXPAtt.init();
         PlayerBlockBreakEvents.AFTER.register(((world, player, pos, state, blockEntity) -> {
 
-            player.setFireTicks(100);
+
             Miner.BreakDetect(state, pos, player);
 
         }));
@@ -32,12 +39,27 @@ public class Xanthiclabs implements ModInitializer {
                 CXPAtt.openClassMenu(ctx.getSource().getPlayer(), 1);
                 return 1;
             }));
-            dispatcher.register(CommandManager.literal("addlotsofxp").executes(ctx -> {
-                //ctx.getSource().getPlayer().asLivingEntity().setAttached(CXPAtt.cxp_miner, (int)(Math.random() * 15000));
-                CXPAtt.addCxp(ctx.getSource().getPlayer(), CXPAtt.cxp_miner, 1000);
-                return 1;
-            }));
+            dispatcher.register(CommandManager.literal("setcxp")
+                    .then(CommandManager.argument("class", StringArgumentType.string())
+                            .executes(ctx -> 1)
+                            .then(CommandManager.argument("cxp", IntegerArgumentType.integer())
+                                    .executes(ctx -> {
+
+                        String requestedclass = StringArgumentType.getString(ctx, "class");
+                        int requestedcxp = IntegerArgumentType.getInteger(ctx, "cxp");
+
+                        AttachmentType<Integer> c = CXPAtt.getCxpFromName(requestedclass);
+                        if (c != null) {
+                            ctx.getSource().getPlayer().setAttached(c, requestedcxp);
+                        } else {
+                            ctx.getSource().getPlayer().sendMessage(Text.literal("that class isnt recognized"));
+                        }
+
+
+                        return 1;
+            }))));
         });
+
 
     }
 

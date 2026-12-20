@@ -83,8 +83,6 @@ function naturalmetalquickgen(name)
 end
 function alloymetalquickgen(name)
     basicitemgen(name .. "_ingot") 
-    basicitemgen("raw_" .. name)
-    basicblockmodelgen(name .. "_ore")
 end
 
 
@@ -102,8 +100,29 @@ naturalmetalquickgen("nickel")
 naturalmetalquickgen("chromium")
 naturalmetalquickgen("uranium")
 naturalmetalquickgen("thorium")
+alloymetalquickgen("steel")
+alloymetalquickgen("invar")
+alloymetalquickgen("bronze")
+alloymetalquickgen("pewter")
+alloymetalquickgen("soldering_alloy")
+alloymetalquickgen("eldritch_pewter")
+alloymetalquickgen("black_bronze")
+alloymetalquickgen("stainless_steel")
+alloymetalquickgen("uranium_235")
+alloymetalquickgen("uranium_238")
 
 --toolstyleitemgen("cobalt_hoe")
+
+basicitemgen("copper_plate") 
+basicitemgen("iron_plate") 
+basicitemgen("steel_plate") 
+basicitemgen("stainless_steel_plate") 
+basicitemgen("eldritch_pewter_plate")
+
+basicitemgen("tool_handle")
+basicitemgen("chainmail")
+
+
 
 
 

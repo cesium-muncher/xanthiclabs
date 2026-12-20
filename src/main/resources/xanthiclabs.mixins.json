@@ -4,6 +4,8 @@
   "package": "ssd.curve.xanthiclabs.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "RecipeLockMixin",
+    "RecipeLockMixinEpisodeTwo"
   ],
   "injectors": {
     "defaultRequire": 1

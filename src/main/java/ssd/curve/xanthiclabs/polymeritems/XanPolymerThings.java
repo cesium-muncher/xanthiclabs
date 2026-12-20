@@ -19,7 +19,9 @@ import net.minecraft.registry.RegistryKeys;
 import net.minecraft.util.Identifier;
 import org.jetbrains.annotations.Nullable;
 import ssd.curve.xanthiclabs.Xanthiclabs;
+import ssd.curve.xanthiclabs.classes.CXPAtt;
 import ssd.curve.xanthiclabs.classes.Miner;
+import ssd.curve.xanthiclabs.classes.RecipeLockData;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -101,6 +103,7 @@ public class XanPolymerThings {
     public static final MaterialDataMap COPPER = new MaterialDataMap("copper", Items.COPPER_INGOT, Items.RAW_COPPER, Blocks.COPPER_ORE, 2);
     public static final MaterialDataMap IRON = new MaterialDataMap("iron", Items.IRON_INGOT, Items.RAW_IRON, Blocks.IRON_ORE, 3);
     public static final MaterialDataMap GOLD = new MaterialDataMap("gold", Items.GOLD_INGOT, Items.RAW_GOLD, Blocks.GOLD_ORE, 4);
+    public static final MaterialDataMap COAL = new MaterialDataMap("coal", Items.COAL, Items.COAL, Blocks.COAL_ORE, 2);
 
 
 
@@ -112,10 +115,16 @@ public class XanPolymerThings {
     public static final Item ELDPEWTER_PLATE = registerItem("eldritch_pewter_plate", new Item.Settings());
 
 
+    public static final Item TOOLHANDLE = registerItem("tool_handle", new Item.Settings());
+    public static final Item CHAINMAIL = registerItem("chainmail", new Item.Settings());
+
+
+
     public static void register() {
         Miner.levelreqforores.put(COPPER, 1);
         Miner.levelreqforores.put(IRON, 4);
         Miner.levelreqforores.put(GOLD, 3);
+        Miner.levelreqforores.put(COAL, 0);
 
 
 
