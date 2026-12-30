@@ -3,6 +3,7 @@ package ssd.curve.xanthiclabs.polymeritems;
 import eu.pb4.polymer.blocks.api.BlockModelType;
 import eu.pb4.polymer.blocks.api.PolymerBlockModel;
 import eu.pb4.polymer.blocks.api.PolymerBlockResourceUtils;
+import eu.pb4.polymer.core.api.block.SimplePolymerBlock;
 import eu.pb4.polymer.core.api.item.PolymerBlockItem;
 import eu.pb4.polymer.core.api.item.PolymerItem;
 import eu.pb4.polymer.core.api.item.SimplePolymerItem;
@@ -19,12 +20,7 @@ import net.minecraft.registry.RegistryKeys;
 import net.minecraft.util.Identifier;
 import org.jetbrains.annotations.Nullable;
 import ssd.curve.xanthiclabs.Xanthiclabs;
-import ssd.curve.xanthiclabs.classes.CXPAtt;
 import ssd.curve.xanthiclabs.classes.Miner;
-import ssd.curve.xanthiclabs.classes.RecipeLockData;
-
-import java.util.HashMap;
-import java.util.Map;
 
 
 public class XanPolymerThings {
@@ -56,9 +52,25 @@ public class XanPolymerThings {
 
         return block;
     }
+    private static Block registerBlockNoCmodel(String name, AbstractBlock.Settings s, Block blockbase) {
+        Identifier id = Identifier.of(Xanthiclabs.MOD_ID, name);
+        RegistryKey<Block> regkey = RegistryKey.of(RegistryKeys.BLOCK, id);
+        SimplePolymerBlock block = Registry.register(Registries.BLOCK, regkey, new SimplePolymerBlock(s, blockbase));
 
 
-    public static MaterialDataMap registerNatural(String name, int orelevel, int tooltier) {
+
+        RegistryKey<Item> itemkey = RegistryKey.of(RegistryKeys.ITEM, id);
+        PolymerBlockItem blockitem = Registry.register(Registries.ITEM, itemkey, new PolymerBlockItem(block, new Item.Settings().registryKey(itemkey).useBlockPrefixedTranslationKey()));
+
+
+
+        return block;
+    }
+
+
+
+
+    public static MaterialDataMap registerNaturalMetal(String name, int orelevel, int tooltier) {
         MaterialDataMap material = new MaterialDataMap(name);
         material.INGOT = registerItem(name + "_ingot", new Item.Settings());
         material.RAW = registerItem("raw_" + name, new Item.Settings());
@@ -68,8 +80,8 @@ public class XanPolymerThings {
         material.TOOL_TIER = tooltier;
         return material;
     }
-    public static MaterialDataMap registerNatural(String name) {
-        return registerNatural(name, 1, 1);
+    public static MaterialDataMap registerNaturalMetal(String name) {
+        return registerNaturalMetal(name, 1, 1);
     }
     public static MaterialDataMap registerAlloy(String name) {
         MaterialDataMap material = new MaterialDataMap(name);
@@ -78,16 +90,19 @@ public class XanPolymerThings {
         //material.ORE = registerBlock(name + "_ore", Blocks.IRON_ORE.getSettings());
         return material;
     }
-    public static final MaterialDataMap LEAD = registerNatural("lead", 2, 2);
-    public static final MaterialDataMap SILVER = registerNatural("silver", 3, 2);
-    public static final MaterialDataMap TIN = registerNatural("tin", 2, 3);
-    public static final MaterialDataMap ALUMINUM = registerNatural("aluminum", 8, 4);
-    public static final MaterialDataMap TUNGSTEN = registerNatural("tungsten", 11,5);
-    public static final MaterialDataMap TITANIUM = registerNatural("titanium", 10, 5);
-    public static final MaterialDataMap NICKEL = registerNatural("nickel", 5, 4);
-    public static final MaterialDataMap CHROMIUM = registerNatural("chromium", 13, 4);
-    public static final MaterialDataMap URANIUM = registerNatural("uranium", 14, 6);
-    public static final MaterialDataMap THORIUM = registerNatural("thorium", 15, 6);
+
+
+
+    public static final MaterialDataMap LEAD = registerNaturalMetal("lead", 2, 2);
+    public static final MaterialDataMap SILVER = registerNaturalMetal("silver", 3, 2);
+    public static final MaterialDataMap TIN = registerNaturalMetal("tin", 2, 3);
+    public static final MaterialDataMap ALUMINUM = registerNaturalMetal("aluminum", 8, 4);
+    public static final MaterialDataMap TUNGSTEN = registerNaturalMetal("tungsten", 11,5);
+    public static final MaterialDataMap TITANIUM = registerNaturalMetal("titanium", 10, 5);
+    public static final MaterialDataMap NICKEL = registerNaturalMetal("nickel", 5, 4);
+    public static final MaterialDataMap CHROMIUM = registerNaturalMetal("chromium", 13, 4);
+    public static final MaterialDataMap URANIUM = registerNaturalMetal("uranium", 14, 6);
+    public static final MaterialDataMap THORIUM = registerNaturalMetal("thorium", 15, 6);
 
     public static final MaterialDataMap BRONZE = registerAlloy("bronze");
     public static final MaterialDataMap STEEL = registerAlloy("steel");
@@ -110,6 +125,8 @@ public class XanPolymerThings {
 
     public static final Item COPPER_PLATE = registerItem("copper_plate", new Item.Settings());
     public static final Item IRON_PLATE = registerItem("iron_plate", new Item.Settings());
+    public static final Item BRONZE_PLATE = registerItem("bronze_plate", new Item.Settings());
+    public static final Item INVAR_PLATE = registerItem("invar_plate", new Item.Settings());
     public static final Item STEEL_PLATE = registerItem("steel_plate", new Item.Settings());
     public static final Item STAINLESS_PLATE = registerItem("stainless_steel_plate", new Item.Settings());
     public static final Item ELDPEWTER_PLATE = registerItem("eldritch_pewter_plate", new Item.Settings());
@@ -119,6 +136,13 @@ public class XanPolymerThings {
     public static final Item CHAINMAIL = registerItem("chainmail", new Item.Settings());
 
 
+
+    /*
+    xeeh mazing
+    anyway, heres uhhh....
+    rock representations
+    js remove all the recipes for these
+     */
 
     public static void register() {
         Miner.levelreqforores.put(COPPER, 1);

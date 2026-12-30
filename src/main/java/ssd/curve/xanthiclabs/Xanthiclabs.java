@@ -2,16 +2,17 @@ package ssd.curve.xanthiclabs;
 
 import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.arguments.StringArgumentType;
-import com.sun.jdi.connect.Connector;
 import eu.pb4.polymer.resourcepack.api.PolymerResourcePackUtils;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
+import net.fabricmc.fabric.api.message.v1.ServerMessageEvents;
 import net.minecraft.server.command.CommandManager;
 import net.minecraft.text.Text;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import ssd.curve.xanthiclabs.chat.ChatNameSystem;
 import ssd.curve.xanthiclabs.classes.Blacksmith;
 import ssd.curve.xanthiclabs.classes.CXPAtt;
 import ssd.curve.xanthiclabs.classes.Miner;
@@ -58,6 +59,12 @@ public class Xanthiclabs implements ModInitializer {
 
                         return 1;
             }))));
+        });
+        ServerMessageEvents.ALLOW_COMMAND_MESSAGE.register((a, b, c) -> false);
+        ServerMessageEvents.ALLOW_GAME_MESSAGE.register((a, b, c) -> false);
+        ServerMessageEvents.ALLOW_CHAT_MESSAGE.register((sm, plr, params) -> {
+            ChatNameSystem.playerTalks(sm, plr, params);
+            return false;
         });
 
 
