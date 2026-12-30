@@ -6,9 +6,13 @@ import eu.pb4.polymer.resourcepack.api.PolymerResourcePackUtils;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
 import net.fabricmc.fabric.api.message.v1.ServerMessageEvents;
+import net.minecraft.network.message.SentMessage;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.command.CommandManager;
+import net.minecraft.server.dedicated.gui.PlayerListGui;
 import net.minecraft.text.Text;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -20,10 +24,14 @@ import ssd.curve.xanthiclabs.polymeritems.XanPolymerThings;
 
 public class Xanthiclabs implements ModInitializer {
     public static final String MOD_ID = "xanthiclabs";
-
+    public static MinecraftServer serverInstance;
     public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
     @Override
     public void onInitialize() {
+        ServerLifecycleEvents.SERVER_STARTED.register(server -> {
+            serverInstance = server;
+        });
+        ChatNameSystem.initNames();
         XanPolymerThings.register();
         Blacksmith.registerRecipeLocks();
         PolymerResourcePackUtils.addModAssets(MOD_ID);
@@ -59,6 +67,11 @@ public class Xanthiclabs implements ModInitializer {
 
                         return 1;
             }))));
+            dispatcher.register(CommandManager.literal("deletename").executes(ctx ->{
+                ctx.getSource().getPlayer().removeAttached(ChatNameSystem.playerCustomName);
+                ctx.getSource().getPlayer().networkHandler.disconnect(Text.literal("Name Change!"));
+                return 1;
+            }));
         });
         ServerMessageEvents.ALLOW_COMMAND_MESSAGE.register((a, b, c) -> false);
         ServerMessageEvents.ALLOW_GAME_MESSAGE.register((a, b, c) -> false);
