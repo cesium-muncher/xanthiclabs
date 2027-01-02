@@ -7,7 +7,8 @@
     "NameChangeMixin",
     "PListPacketAccessor",
     "RecipeLockMixin",
-    "RecipeLockMixinEpisodeTwo"
+    "RecipeLockMixinEpisodeTwo",
+    "ReplaceEntityRideMixin"
   ],
   "injectors": {
     "defaultRequire": 1
